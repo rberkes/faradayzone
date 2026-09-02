@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LegalPage } from "@/components/LegalPage";
 import { refundPolicy } from "@/lib/legal";
 
 export const metadata: Metadata = {
@@ -9,15 +10,14 @@ export const metadata: Metadata = {
 
 export default function RefundsPage() {
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 bg-white px-4 py-16 text-black sm:px-6">
-      <h1 className="text-4xl font-semibold tracking-tight">Refunds</h1>
-      <p className="mt-6 text-base leading-7">{refundPolicy.summary}</p>
-      <p className="mt-4 text-base leading-7">{refundPolicy.how}</p>
-      <p className="mt-10">
+    <LegalPage title="Refunds">
+      <p>{refundPolicy.summary}</p>
+      <p>{refundPolicy.how}</p>
+      <p>
         <Link href="/legal/pre-order" className="underline">
           Pre-order terms
         </Link>
       </p>
-    </main>
+    </LegalPage>
   );
 }

@@ -2,17 +2,18 @@
 
 import { Show, UserButton } from "@clerk/nextjs";
 import Link from "next/link";
+import { BrandLogo } from "@/components/BrandLogo";
 import { primaryNav } from "@/lib/nav";
 
 export function SiteHeader({ cartCount = 0 }: { cartCount?: number }) {
   return (
     <header className="bg-header text-header-foreground">
-      <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link
-          href="/"
-          className="text-base font-semibold tracking-tight text-header-foreground"
-        >
-          Faraday Zone
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+        <Link href="/" className="shrink-0" aria-label="Faraday Zone">
+          <BrandLogo
+            priority
+            className="h-11 w-auto max-w-[11rem] object-contain"
+          />
         </Link>
         <nav
           aria-label="Primary"

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LegalPage } from "@/components/LegalPage";
 import { productOfTheMonth } from "@/lib/campaign";
 import { refundPolicy, shipPromise, vendor } from "@/lib/legal";
 
@@ -13,53 +14,52 @@ export default function PreOrderTermsPage() {
   const product = productOfTheMonth.product;
 
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 bg-white px-4 py-16 text-black sm:px-6">
-      <h1 className="text-4xl font-semibold tracking-tight">Pre-order terms</h1>
-      <p className="mt-6 text-base leading-7">
+    <LegalPage title="Pre-order terms">
+      <p>
         Faraday Zone takes pre-order money for Faraday Zone products. This is a
         Faraday Zone purchase. You pay now.
       </p>
-      <h2 className="mt-10 text-2xl font-semibold tracking-tight">
+      <h2 className="pt-4 text-2xl font-semibold tracking-tight">
         Estimated delivery
       </h2>
-      <p className="mt-4 text-base leading-7">{shipPromise.full}</p>
-      <p className="mt-4 text-base leading-7">
+      <p>{shipPromise.full}</p>
+      <p>
         {product.name}. {product.priceLabel}. Estimated delivery{" "}
         {shipPromise.headline} is stated so California Business and Professions
         Code § 17538 and the FTC mail-order rule do not default this order to 30
         days.
       </p>
-      <h2 className="mt-10 text-2xl font-semibold tracking-tight">
-        Updates
-      </h2>
-      <p className="mt-4 text-base leading-7">
+      <h2 className="pt-4 text-2xl font-semibold tracking-tight">Updates</h2>
+      <p>
         Create a Faraday Zone account to read the launch log. Faraday Zone posts
         there as this run moves, and emails the latest post every Monday. Not
         marketing. Updates only. You can unsubscribe from the email and still
         read updates after you sign in.
       </p>
-      <h2 className="mt-10 text-2xl font-semibold tracking-tight">If we are late</h2>
-      <p className="mt-4 text-base leading-7">
+      <h2 className="pt-4 text-2xl font-semibold tracking-tight">
+        If we are late
+      </h2>
+      <p>
         {shipPromise.miss} Email{" "}
         <a className="underline" href={`mailto:${vendor.email}`}>
           {vendor.email}
         </a>
         .
       </p>
-      <h2 className="mt-10 text-2xl font-semibold tracking-tight">Refunds</h2>
-      <p className="mt-4 text-base leading-7">{refundPolicy.summary}</p>
-      <p className="mt-4 text-base leading-7">{refundPolicy.how}</p>
-      <h2 className="mt-10 text-2xl font-semibold tracking-tight">Contact</h2>
-      <p className="mt-4 text-base leading-7">
+      <h2 className="pt-4 text-2xl font-semibold tracking-tight">Refunds</h2>
+      <p>{refundPolicy.summary}</p>
+      <p>{refundPolicy.how}</p>
+      <h2 className="pt-4 text-2xl font-semibold tracking-tight">Contact</h2>
+      <p>
         <a className="underline" href={`mailto:${vendor.email}`}>
           {vendor.email}
         </a>
       </p>
-      <p className="mt-10">
+      <p>
         <Link href="/" className="underline">
           This month’s launch
         </Link>
       </p>
-    </main>
+    </LegalPage>
   );
 }
