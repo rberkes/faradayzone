@@ -1,0 +1,29 @@
+import { estimatedDeliveryLabel } from "@/lib/legal";
+
+export const womensFaradayHoodie = {
+  slug: "womens-faraday-hoodie-jacket",
+  handle: "womens-faraday-hoodie-jacket",
+  brand: "Faraday Zone",
+  name: "Women’s Faraday Hoodie Jacket",
+  kicker: "Faraday Zone",
+  priceLabel: "Pre-order",
+  status: "Photos next. Paid pre-order when this run is ready.",
+  summary:
+    "A women’s hoodie jacket with a conductive-fiber layer, sold as Faraday Zone apparel. Wearable EMF clothing, not a bag for taking a phone off-network.",
+  notes: [
+    "This is Faraday Zone’s own garment, not a listing of HAVN, SYB, or Lambs. It lives on the clothing hub so a hoodie never ranks as a best Faraday bag.",
+    "A hoodie does not isolate a device. If you need a phone fully off-network, use a bag or cage. This jacket is daily wear with a shielding layer in the fabric.",
+    `Pre-order means you pay now. Estimated delivery ${estimatedDeliveryLabel}. Same Faraday Zone cart as other Faraday Zone products, once this jacket is for sale. No invented dB score until Faraday Zone tests a unit.`,
+  ],
+  who: "Women who want Faraday-style daily wear, not forensic isolation.",
+  specs: [
+    { label: "Maker", value: "Faraday Zone" },
+    { label: "Type", value: "Apparel / women’s hoodie jacket" },
+    { label: "Fit", value: "Women’s" },
+    { label: "Shielding", value: "Conductive fiber in the garment (spec on the page when fabric and lab notes land)" },
+    { label: "Status", value: `Pre-order — pay now. Estimated delivery ${estimatedDeliveryLabel}` },
+  ],
+  photoSlots: ["Front", "Back", "Detail"] as const,
+  photoPrefix: "products/womens-faraday-hoodie-jacket/",
+  imageDir: "public/products/womens-faraday-hoodie-jacket",
+} as const;
