@@ -23,7 +23,45 @@ export const womensFaradayHoodie = {
     { label: "Shielding", value: "Conductive fiber in the garment (spec on the page when fabric and lab notes land)" },
     { label: "Status", value: `Pre-order — pay now. Estimated delivery ${estimatedDeliveryLabel}` },
   ],
+  path: "/products/womens-faraday-hoodie-jacket",
   photoSlots: ["Colors", "Olive", "Charcoal", "Blush", "Worn"] as const,
   photoPrefix: "products/womens-faraday-hoodie-jacket/",
   imageDir: "public/products/womens-faraday-hoodie-jacket",
+} as const;
+
+const photoRoot = `/products/${womensFaradayHoodie.slug}`;
+
+export const hoodieLookPhotos = {
+  lineup: {
+    src: `${photoRoot}/00-colors.jpg`,
+    alt: `${womensFaradayHoodie.name} in blush, olive, and charcoal`,
+    width: 1024,
+    height: 768,
+  },
+  colors: [
+    {
+      src: `${photoRoot}/01-olive.jpg`,
+      name: "Olive",
+      width: 819,
+      height: 1024,
+    },
+    {
+      src: `${photoRoot}/02-charcoal.jpg`,
+      name: "Charcoal",
+      width: 819,
+      height: 1024,
+    },
+    {
+      src: `${photoRoot}/03-blush.jpg`,
+      name: "Blush",
+      width: 819,
+      height: 1024,
+    },
+  ],
+  lifestyle: {
+    src: `${photoRoot}/04-lifestyle.jpg`,
+    alt: `${womensFaradayHoodie.name} worn in blush, olive, and charcoal`,
+    width: 1024,
+    height: 682,
+  },
 } as const;

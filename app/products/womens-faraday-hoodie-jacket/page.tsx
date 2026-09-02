@@ -1,42 +1,57 @@
 import type { Metadata } from "next";
-import { ProductGallery } from "@/components/ProductGallery";
-import { listProductImages } from "@/lib/product-images";
-import { womensFaradayHoodie as product } from "@/lib/womens-faraday-hoodie";
+import Link from "next/link";
+import { HoodiePhotos } from "@/components/HoodiePhotos";
+import { hoodieLookPhotos, womensFaradayHoodie as product } from "@/lib/womens-faraday-hoodie";
 
 export const metadata: Metadata = {
   title: product.name,
   description: product.summary,
+  openGraph: {
+    title: product.name,
+    description: product.summary,
+    url: product.path,
+    images: [
+      {
+        url: hoodieLookPhotos.lineup.src,
+        width: hoodieLookPhotos.lineup.width,
+        height: hoodieLookPhotos.lineup.height,
+        alt: hoodieLookPhotos.lineup.alt,
+      },
+    ],
+  },
 };
 
-export default async function WomensFaradayHoodiePage() {
-  const images = await listProductImages(product.slug);
-
+export default function WomensFaradayHoodiePage() {
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 bg-white px-4 py-12 text-black sm:px-6">
-      <div className="grid gap-10 lg:grid-cols-2">
-        <ProductGallery
-          alt={product.name}
-          images={images}
-          slots={product.photoSlots}
-        />
+      <p className="mb-8 text-sm text-neutral-500">
+        <Link href="/shop/clothing" className="underline">
+          Women’s clothing
+        </Link>
+      </p>
 
-        <div className="space-y-6">
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
+        <HoodiePhotos />
+
+        <div className="space-y-6 lg:sticky lg:top-20">
           <p className="text-sm uppercase tracking-[0.18em]">{product.kicker}</p>
           <h1 className="text-4xl font-semibold tracking-tight">{product.name}</h1>
           <p className="text-base leading-7 text-neutral-700">{product.summary}</p>
-          <div className="space-y-5">
+          <p className="text-sm leading-6 text-neutral-600">
+            Slim sculpted fit, zip pockets, thumbhole cuffs. Olive, charcoal,
+            and blush.
+          </p>
+          <div className="space-y-5 border-t border-neutral-200 pt-6">
             <p className="text-2xl font-medium">{product.priceLabel}</p>
             <p className="text-sm leading-6 text-neutral-600">{product.status}</p>
-            <button
-              type="button"
-              disabled
-              className="inline-flex h-8 w-full items-center justify-center rounded-lg bg-black px-2.5 text-sm font-medium text-white disabled:opacity-50"
+            <Link
+              href="/#next-month"
+              className="inline-flex h-11 w-full items-center justify-center bg-header px-4 text-sm font-medium text-header-foreground"
             >
-              Pre-order
-            </button>
+              Vote this jacket for October
+            </Link>
             <p className="text-sm text-neutral-600">
-              Vote this jacket as the October Faraday Zone launch. Paid
-              pre-order opens when that run is ready.
+              Paid pre-order opens when this is the Faraday Zone launch.
             </p>
           </div>
         </div>
@@ -70,8 +85,7 @@ export default async function WomensFaradayHoodiePage() {
           </dl>
           <p className="mt-4 text-sm leading-6 text-neutral-600">
             Maker claim (not a Faraday Zone lab score). Fabric attenuation will
-            be listed here after a unit is tested. See the lab method when that
-            page is in this tree.
+            be listed here after a unit is tested.
           </p>
         </div>
       </section>
