@@ -7,11 +7,7 @@ export function SiteFooter() {
     <footer className="mt-auto border-t border-neutral-200 bg-white">
       <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-10 text-sm text-black sm:px-6 lg:grid-cols-4">
         <div>
-          <p className="font-semibold">{vendor.legalName}</p>
-          <p className="mt-1 text-neutral-600">
-            An Ohio LLC, doing business as {vendor.brand}
-          </p>
-          <p className="mt-2 leading-6">{vendor.streetAddress}</p>
+          <p className="font-semibold">{vendor.brand}</p>
           <p className="mt-2">
             <a className="underline" href={`mailto:${vendor.email}`}>
               {vendor.email}

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { refundPolicy, sellerLine, vendor } from "@/lib/legal";
+import { refundPolicy } from "@/lib/legal";
 
 export const metadata: Metadata = {
   title: "Refunds",
@@ -13,11 +13,6 @@ export default function RefundsPage() {
       <h1 className="text-4xl font-semibold tracking-tight">Refunds</h1>
       <p className="mt-6 text-base leading-7">{refundPolicy.summary}</p>
       <p className="mt-4 text-base leading-7">{refundPolicy.how}</p>
-      <p className="mt-4 text-base leading-7">
-        {sellerLine}
-        <br />
-        {vendor.streetAddress}
-      </p>
       <p className="mt-10">
         <Link href="/legal/pre-order" className="underline">
           Pre-order terms

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { AddToCartButton } from "@/components/AddToCartButton";
 import { ShareButton } from "@/components/ShareButton";
 import { productOfTheMonth } from "@/lib/campaign";
-import { refundPolicy, shipPromise, vendor } from "@/lib/legal";
+import { refundPolicy, shipPromise } from "@/lib/legal";
 import { launchShare } from "@/lib/share";
 
 const preOrder = productOfTheMonth.preOrder;
@@ -96,7 +96,7 @@ export function PreOrderCard({
         <Link href="/legal/pre-order" className="underline">
           Pre-order terms
         </Link>
-        . Sold by {vendor.legalName}, an Ohio LLC, d/b/a {vendor.brand}.
+        .
       </p>
     </aside>
   );

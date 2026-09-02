@@ -1,12 +1,7 @@
 export const vendor = {
-  legalName: "888 LLC",
   brand: "Faraday Zone",
-  formedIn: "Ohio",
   email: "hello@faradayzone.com",
-  streetAddress: "3593 Medina Rd #106, Medina, Ohio 44256",
 } as const;
-
-export const sellerLine = `${vendor.legalName}, an Ohio limited liability company, doing business as ${vendor.brand}`;
 
 /** After the pre-order closes. Make, then ship. Clock does not start on each order. */
 export const makeWithinDays = 60;
@@ -26,5 +21,5 @@ export const shipPromise = {
 
 export const refundPolicy = {
   summary: `Full refund to the original payment method if Faraday Zone cannot deliver in ${estimatedDeliveryLabel}, or if you cancel before we ship.`,
-  how: `Email ${vendor.email}. 888 LLC will process a refund within 30 days of a valid cancel or missed delivery month. Not store credit unless you ask for store credit.`,
+  how: `Email ${vendor.email}. Faraday Zone will process a refund within 30 days of a valid cancel or missed delivery month. Not store credit unless you ask for store credit.`,
 } as const;

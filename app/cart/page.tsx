@@ -3,7 +3,7 @@ import Link from "next/link";
 import { CartLineItem } from "@/app/cart/cart-line-item";
 import { getCart } from "@/lib/cart-actions";
 import { productOfTheMonth } from "@/lib/campaign";
-import { refundPolicy, shipPromise, vendor } from "@/lib/legal";
+import { refundPolicy, shipPromise } from "@/lib/legal";
 import { formatMoney } from "@/lib/money";
 import { isStoreConfigured } from "@/lib/shopify";
 
@@ -67,8 +67,7 @@ export default async function CartPage() {
         </Link>
       </p>
       <p className="mt-6 text-sm leading-6 text-neutral-500">
-        {refundPolicy.summary} Sold by {vendor.legalName}, an Ohio LLC, d/b/a{" "}
-        {vendor.brand}.
+        {refundPolicy.summary}
       </p>
     </main>
   );
