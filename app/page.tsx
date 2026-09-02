@@ -2,6 +2,7 @@ import { auth } from "@clerk/nextjs/server";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { HoodieLook } from "@/components/HoodieLook";
 import { LaunchUpdates } from "@/components/LaunchUpdates";
 import { NextMonthVote } from "@/components/NextMonthVote";
 import { PartnerShopGrid } from "@/components/PartnerShopGrid";
@@ -169,6 +170,8 @@ export default async function Home({ searchParams }: HomeProps) {
           <LaunchUpdates />
         </div>
       </section>
+
+      <HoodieLook />
 
       <NextMonthVote
         board={board}

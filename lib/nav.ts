@@ -1,5 +1,6 @@
 export const primaryNav = [
   { href: "/#wallet", label: "The wallet" },
+  { href: "/#hoodie", label: "The hoodie" },
   { href: "/#next-month", label: "Vote October" },
   { href: "/shop", label: "Shop" },
   { href: "/cart", label: "Cart" },

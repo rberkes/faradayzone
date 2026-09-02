@@ -35,7 +35,8 @@ export default async function WomensFaradayHoodiePage() {
               Pre-order
             </button>
             <p className="text-sm text-neutral-600">
-              Photos next. Paid pre-order opens when this run is ready.
+              Vote this jacket as the October Faraday Zone launch. Paid
+              pre-order opens when that run is ready.
             </p>
           </div>
         </div>

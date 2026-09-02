@@ -74,7 +74,7 @@ export default async function ShopPage() {
               alt=""
               width={800}
               height={800}
-              className="aspect-square w-full object-cover"
+              className="aspect-[4/3] w-full bg-neutral-50 object-contain"
               unoptimized={hoodiePhoto.startsWith("http")}
             />
           ) : (

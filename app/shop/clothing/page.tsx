@@ -38,7 +38,7 @@ export default async function ClothingShopPage() {
             alt=""
             width={1200}
             height={1200}
-            className="aspect-square w-full object-cover"
+            className="aspect-[4/3] w-full bg-neutral-50 object-contain"
             unoptimized={hero.startsWith("http")}
           />
         ) : null}

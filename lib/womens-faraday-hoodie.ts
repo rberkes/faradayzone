@@ -7,7 +7,7 @@ export const womensFaradayHoodie = {
   name: "Women’s Faraday Hoodie Jacket",
   kicker: "Faraday Zone",
   priceLabel: "Pre-order",
-  status: "Photos next. Paid pre-order when this run is ready.",
+  status: "October vote candidate. Paid pre-order when this run is the Faraday Zone launch.",
   summary:
     "A women’s hoodie jacket with a conductive-fiber layer, sold as Faraday Zone apparel. Wearable EMF clothing, not a bag for taking a phone off-network.",
   notes: [
@@ -23,7 +23,7 @@ export const womensFaradayHoodie = {
     { label: "Shielding", value: "Conductive fiber in the garment (spec on the page when fabric and lab notes land)" },
     { label: "Status", value: `Pre-order — pay now. Estimated delivery ${estimatedDeliveryLabel}` },
   ],
-  photoSlots: ["Front", "Back", "Detail"] as const,
+  photoSlots: ["Colors", "Olive", "Charcoal", "Blush", "Worn"] as const,
   photoPrefix: "products/womens-faraday-hoodie-jacket/",
   imageDir: "public/products/womens-faraday-hoodie-jacket",
 } as const;
